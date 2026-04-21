@@ -1,196 +1,337 @@
-# 📚 Classwork Generator — Full AI Product
+# EduGen AI Classwork Studio
 
-> Upload a chapter PDF or paste text → get a structured worksheet with MCQ, Short Answer, Fill in the Blanks, True/False, and Long Answer questions — powered by OpenRouter AI.
-
----
-
-## ✨ Features
-
-| Feature | Details |
-|---|---|
-| 📄 Input | PDF upload, TXT upload, or paste text directly |
-| 🤖 AI Generation | Powered by OpenRouter (free Gemma model) |
-| 🧩 Question Types | MCQ · Short Answer · Fill in Blanks · True/False · Long Answer · Mixed |
-| 🎯 Difficulty | Easy / Medium / Hard (Bloom's Taxonomy aligned) |
-| 💾 History | SQLite database stores every generation automatically |
-| 📊 Dashboard | Charts showing usage by subject and difficulty |
-| ⬇️ Exports | Download as JSON, PDF (printable worksheet), or TXT |
-| 🌐 REST API | Original FastAPI backend still available at `/docs` |
+AI-powered Streamlit application that automatically generates classwork questions from PDF, TXT files, or pasted study material. Designed for teachers, students, coaching institutes, and educational organizations to create worksheets faster with modern AI.
 
 ---
 
-## 🗂️ Project Structure
+## Overview
 
+EduGen AI Classwork Studio transforms raw study material into structured academic worksheets using OCR, NLP, and Large Language Models. Users can upload scanned PDFs, text documents, or directly paste content, then generate different types of questions with custom difficulty, subject, and class settings.
+
+The platform also includes history tracking, dashboard analytics, export options, and API configuration.
+
+---
+
+## Key Features
+
+### AI Question Generation
+
+Generate structured classwork instantly from educational content.
+
+Supported question formats:
+
+* MCQ
+* Fill in the Blanks
+* True / False
+* Short Answer
+* Long Answer
+* Mixed Mode
+
+---
+
+### Smart Input Methods
+
+Supports multiple content sources:
+
+* Upload PDF files
+* Upload TXT files
+* Paste chapter notes directly
+* OCR support for scanned PDFs
+
+---
+
+### Custom Question Controls
+
+Users can configure:
+
+* Subject selection
+* Class / Grade selection
+* Difficulty Level:
+
+  * Easy
+  * Medium
+  * Hard
+* Number of Questions
+* Mixed mode generation
+
+---
+
+### Chapter Summary
+
+Automatically creates chapter summaries before generating questions.
+
+---
+
+### Export Options
+
+Download generated worksheets in:
+
+* PDF
+* JSON
+* TXT
+
+---
+
+### History Management
+
+Track all previous generations with:
+
+* Search filters
+* Subject filters
+* Difficulty filters
+* View full result
+* Delete records
+* Re-download exports
+
+---
+
+### Dashboard Analytics
+
+Visual reports include:
+
+* Total generations
+* Most used subject
+* Recent activity
+* Usage by difficulty
+* Usage by subject
+
+---
+
+### Settings Page
+
+Manage:
+
+* OpenRouter API key
+* Active AI model
+* SQLite database status
+* Record count
+
+---
+
+## UI Design
+
+Modern EdTech themed interface using:
+
+* Navy Blue
+* Gold
+* Light clean background
+* Responsive layout
+* Sidebar navigation
+
+---
+
+## Tech Stack
+
+### Frontend
+
+* Streamlit
+* HTML
+* CSS
+
+### Backend / Logic
+
+* Python
+
+### AI / NLP
+
+* OpenRouter API
+* Gemma Models
+* Llama Models
+
+### OCR / File Processing
+
+* Tesseract OCR
+* pdfplumber
+* pdf2image
+* PyMuPDF
+
+### Database
+
+* SQLite
+
+### Charts / Data
+
+* Pandas
+* Plotly
+
+---
+
+## Project Structure
+
+```text
+EduGen-AI-Classwork-Studio/
+│── frontend/
+│   ├── streamlit_app.py
+│   ├── components/
+│   ├── pages/
+│   ├── styles/
+│   └── services/
+│
+│── backend/
+│── database/
+│   └── classwork.db
+│
+│── utils/
+│── requirements.txt
+│── .env
+│── README.md
 ```
-classwork_generation/
-├── backend/
-│   └── app/
-│       ├── api/classwork.py        # FastAPI router
-│       ├── services/
-│       │   ├── classwork_service.py  # Orchestration
-│       │   ├── llm_service.py        # OpenRouter API calls
-│       │   ├── pdf_service.py        # PDF extraction + OCR
-│       │   └── prompt_service.py     # Prompt builder
-│       ├── config.py               # Centralised settings
-│       └── main.py                 # FastAPI entry point
-├── frontend/
-│   └── streamlit_app.py            # ✅ Main UI (START HERE)
-├── database/
-│   └── db.py                       # SQLite helper
-├── utils/
-│   ├── export.py                   # JSON / PDF / TXT exports
-│   └── generator.py                # Frontend ↔ backend bridge
-├── .env.example                    # Copy to .env and fill in
-├── requirements.txt
-└── README.md
-```
 
 ---
 
-## 🚀 Quick Start
+## Installation Guide
 
-### 1. Clone / Download
+### 1. Clone Repository
 
 ```bash
-git clone https://github.com/MdAshrafhussain889/classwork_generation
-cd classwork_generation
+git clone https://github.com/MdAshrafhussain889/EduGen-AI-Classwork-Studio.git
+cd EduGen-AI-Classwork-Studio
 ```
 
-### 2. Create a virtual environment (recommended)
+---
+
+### 2. Create Virtual Environment
 
 ```bash
-# Windows
 python -m venv venv
-venv\Scripts\activate
+```
 
-# macOS / Linux
-python3 -m venv venv
+---
+
+### 3. Activate Environment
+
+#### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+#### Linux / Mac
+
+```bash
 source venv/bin/activate
 ```
 
-### 3. Install dependencies
+---
+
+### 4. Install Requirements
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment
+---
 
-```bash
-cp .env.example .env
-```
+### 5. (Windows Only) Install System Tools
 
-Edit `.env` and add your OpenRouter API key:
+#### Tesseract OCR
 
-```
-OPENROUTER_API_KEY=sk-or-v1-your-key-here
-```
+Download and install:
 
-Get a free key at → https://openrouter.ai/keys
+[https://github.com/UB-Mannheim/tesseract/wiki](https://github.com/UB-Mannheim/tesseract/wiki)
 
-### 5. (Windows only) Install system tools
+#### Poppler
 
-- **Tesseract OCR** → https://github.com/UB-Mannheim/tesseract/wiki
-- **Poppler** → https://github.com/oschwartz10612/poppler-windows/releases
+Download and extract:
 
-After installing, update `.env`:
-```
+[https://github.com/oschwartz10612/poppler-windows/releases](https://github.com/oschwartz10612/poppler-windows/releases)
+
+After installation update `.env`
+
+```env
 TESSERACT_CMD=C:\Program Files\Tesseract-OCR\tesseract.exe
 POPPLER_PATH=C:\poppler-25.12.0\Library\bin
 ```
 
 ---
 
-## ▶️ Running the App
+### 6. Configure API Key
 
-### Streamlit Frontend (recommended)
+Create `.env`
+
+```env
+OPENROUTER_API_KEY=your_api_key_here
+MODEL_NAME=openrouter/auto
+```
+
+---
+
+### 7. Run Application
 
 ```bash
 streamlit run frontend/streamlit_app.py
 ```
 
-Opens at → http://localhost:8501
+Open browser:
 
-### FastAPI Backend (optional — API only)
-
-```bash
-cd backend
-uvicorn app.main:app --reload --port 8000
-```
-
-API docs → http://localhost:8000/docs
-
----
-
-## 📦 Export Formats
-
-| Format | Contents |
-|---|---|
-| **JSON** | Full structured data with metadata, settings, questions & answers |
-| **PDF** | Printable professional worksheet with header, questions, answers |
-| **TXT** | Clean plain-text worksheet, easy to copy-paste |
-
----
-
-## 🛠️ Configuration (`.env`)
-
-| Variable | Default | Description |
-|---|---|---|
-| `OPENROUTER_API_KEY` | *(required)* | Your OpenRouter API key |
-| `MODEL_NAME` | `google/gemma-4-26b-a4b-it:free` | LLM model to use |
-| `MAX_WORDS` | `800` | Max words extracted from PDF |
-| `TIMEOUT` | `90` | API call timeout (seconds) |
-| `TEMPERATURE` | `0.1` | LLM temperature (lower = more focused) |
-
----
-
-## 🔌 API Reference (FastAPI)
-
-```
-POST /generate/classwork
-  file          : PDF file (multipart)
-  num_questions : int (1–15)
-  difficulty    : easy | medium | hard
-```
-
-Response:
-```json
-{
-  "chapter_summary": "...",
-  "questions": [...],
-  "counts": { "mcq": 5, ... },
-  "total_questions": 25
-}
+```text
+http://localhost:8501
 ```
 
 ---
 
-## 🐛 Troubleshooting
+## Example Workflow
 
-| Issue | Fix |
-|---|---|
-| `OPENROUTER_API_KEY not set` | Add key to `.env` and restart |
-| PDF extraction returns empty | Ensure PDF is not password-protected; try a text-based PDF |
-| Windows OCR fails | Check `TESSERACT_CMD` and `POPPLER_PATH` in `.env` |
-| Rate limit error | Wait 30s and retry; or upgrade OpenRouter plan |
-
----
-
-## 🔮 Suggested Next Upgrades
-
-1. **Image upload support** — extract text from scanned images via OCR
-2. **Custom prompt templates** — let teachers define their own question formats
-3. **Batch generation** — upload multiple PDFs at once
-4. **Student mode** — hide answers for printable exam sheets
-5. **Question bank** — tag and reuse questions across worksheets
-6. **Google Classroom integration** — push worksheets directly
+1. Upload chapter PDF
+2. Select subject = Science
+3. Select Grade = 10
+4. Choose Medium difficulty
+5. Select MCQ or Mixed Mode
+6. Click Generate Questions
+7. Export worksheet
 
 ---
 
-## 📄 License
+## Use Cases
 
-MIT License — free to use, modify and distribute.
+* Teachers creating assignments
+* Students preparing for exams
+* Coaching institutes
+* School worksheet automation
+* Chapter revision practice
+* Smart digital classroom tools
 
 ---
 
-*Built with FastAPI · Streamlit · OpenRouter · SQLite · ReportLab*
+## Future Improvements
+
+* Login System
+* Cloud Deployment
+* Multi-language Support
+* Batch Upload PDFs
+* Editable Questions
+* Word Export
+* Admin Dashboard
+* Student Portal
+
+---
+
+## Screenshots
+
+* Generate Page
+* History Page
+* Dashboard
+* Settings
+
+<img width="1914" height="986" alt="image" src="https://github.com/user-attachments/assets/e4aa12ed-f3f8-43e9-be65-75c6942110e0" />
+<img width="1912" height="988" alt="image" src="https://github.com/user-attachments/assets/8648e34a-cc15-4764-ac32-78a715c8f761" />
+<img width="1907" height="986" alt="image" src="https://github.com/user-attachments/assets/a592e857-27ec-4edc-9218-396c519a66cb" />
+<img width="1904" height="979" alt="image" src="https://github.com/user-attachments/assets/02309792-d2b8-41ef-a04c-8047bad4349b" />
+<img width="1897" height="992" alt="image" src="https://github.com/user-attachments/assets/5993b1b2-d22e-4531-b6bc-c34d66624fc4" />
+
+
+
+
+
+
+---
+
+## Author
+
+**MD Ashraf Hussain**
+
+GitHub:
+[https://github.com/MdAshrafhussain889](https://github.com/MdAshrafhussain889)
+
+
+
